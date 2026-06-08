@@ -1,5 +1,9 @@
 # PartsBender Task Tracker: Starfleet Command Edition (v11.3.7) 🚀📅✨
 
+## What it does
+
+**Starlogger** is a desktop time- and task-tracker for logging work against projects ("missions"). Pick a project, log your hours, and review everything in a calendar view with interactive analytics (pie charts of hours per project). It's built for a shared workshop/NAS setup — a single-user file lock stops two people writing at once, and all data lives in a local database. Wrapped in a Starfleet "Command Station" theme, with a few hidden easter eggs to find. Windows desktop app, built with Python/Tkinter.
+
 Welcome to the **Starfleet Command Edition** of the PartsBender Task Tracker! This version delivers the ultimate "Command Station" experience with pre-loaded mission data and elite UI enhancements.
 
 ## ✨ What's New in v11.3.7:
