@@ -6,6 +6,16 @@
 
 Welcome to the **Starfleet Command Edition** of the PartsBender Task Tracker! This version delivers the ultimate "Command Station" experience with pre-loaded mission data and elite UI enhancements.
 
+## Screenshots
+
+**Mission Control dashboard** — quick logging plus Excel import/export.
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+**Easter egg: "The Claw"** 🛸 — click the little statue button in the bottom-right footer and the Toy Story green aliens (LGMs) march in to worship the Claw ("The clawwwwww!"). Keep clicking for more.
+
+![The Claw easter egg](docs/screenshots/easter-egg-the-claw.png)
+
 ## ✨ What's New in v11.3.7:
 - **Pre-Loaded Mission Roster:** System now comes pre-configured with standard projects (Air Compressors, Pumps, NRVs, etc.) for instant logging.
 - **Singleton Log Dialog:** The "Initiate New Log" window is now a smart singleton—it centers perfectly over the button and stays on top.
@@ -31,4 +41,6 @@ Welcome to the **Starfleet Command Edition** of the PartsBender Task Tracker! Th
 
 Engage. Track. Conquer. The PartsBender team is now ready for stable, secure, and high-energy mission tracking! 🚀📅✨
 
-Copyright (c) 2026 Tim Givney (PartsBender)
+## License
+
+Released into the public domain under [The Unlicense](LICENSE) — no copyright, do whatever you like with it.
