@@ -33,7 +33,7 @@ class DatabaseManager:
             
             cursor.execute("SELECT COUNT(*) FROM users")
             if cursor.fetchone()[0] == 0:
-                for name in ["Tim", "Gert", "Cam"]:
+                for name in ["Alex", "Jordan", "Sam"]:
                     cursor.execute("INSERT OR IGNORE INTO users (name) VALUES (?)", (name,))
             
             # Pre-load Mission Type Presets
@@ -41,9 +41,9 @@ class DatabaseManager:
             if cursor.fetchone()[0] == 0:
                 presets = [
                     "General Project / Tasks", "Annual Leave", "No Task",
-                    "AP3 - Air Compressor", "AP4 - Diaphragm Pump",
-                    "PP09 - Submersible Pump", "PP14 - SPP",
-                    "PP10 - NRV Horizontal Ball", "PP11 - NRV Flapper"
+                    "Project Alpha", "Project Beta",
+                    "Project Gamma", "Project Delta",
+                    "Maintenance", "Research & Development"
                 ]
                 for p in presets:
                     cursor.execute("INSERT OR IGNORE INTO preset_tasks (name) VALUES (?)", (p,))

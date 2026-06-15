@@ -450,7 +450,7 @@ class TaskTrackerApp:
         tk.Label(about_container, text="COMMANDER'S LOG // SYSTEM ORIGIN", font=("Helvetica", 24, "bold"), bg=PB_DEEP_BLUE, fg=PB_NEON_CYAN).pack(pady=20)
         info_frame = tk.Frame(about_container, bg="#000B1E", bd=3, relief=tk.RIDGE)
         info_frame.pack(fill=tk.BOTH, expand=True, padx=20, pady=20)
-        details = [("CREATOR", "TIM GIVNEY"), ("COMMISSION DATE", "APRIL 01, 2026"), ("VERSION", "11.3.7 MISSION CALENDAR"), ("STATUS", "OPEN SOURCE // PARTSBENDER EXCLUSIVE"), ("LICENSE", "MIT LICENSE"), ("PURPOSE", "ULTIMATE TASK TRACKING & TEAM SYNC")]
+        details = [("CREATOR", "PARTSBENDER"), ("COMMISSION DATE", "APRIL 01, 2026"), ("VERSION", "11.3.7 MISSION CALENDAR"), ("STATUS", "OPEN SOURCE"), ("LICENSE", "THE UNLICENSE (PUBLIC DOMAIN)"), ("PURPOSE", "ULTIMATE TASK TRACKING & TEAM SYNC")]
         for label, value in details:
             row = tk.Frame(info_frame, bg="#000B1E")
             row.pack(fill=tk.X, padx=40, pady=15)

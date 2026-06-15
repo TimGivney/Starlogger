@@ -17,7 +17,7 @@ Welcome to the **Starfleet Command Edition** of the PartsBender Task Tracker! Th
 ![The Claw easter egg](docs/screenshots/easter-egg-the-claw.png)
 
 ## ✨ What's New in v11.3.7:
-- **Pre-Loaded Mission Roster:** System now comes pre-configured with standard projects (Air Compressors, Pumps, NRVs, etc.) for instant logging.
+- **Pre-Loaded Mission Roster:** System now comes pre-configured with example projects (Project Alpha, Project Beta, Maintenance, etc.) for instant logging.
 - **Singleton Log Dialog:** The "Initiate New Log" window is now a smart singleton—it centers perfectly over the button and stays on top.
 - **Ultra-Success Animation:** The "Mission Logged" feedback is now **twice as large** with a pulsing multi-color neon glow.
 - **Interactive Analytics:** Hover over any section of the pie charts to see detailed project hours and mission intel.
@@ -27,7 +27,7 @@ Welcome to the **Starfleet Command Edition** of the PartsBender Task Tracker! Th
 - **Calendar Space Optimization:** Date boxes aggressively fill the screen width for a substantial, integrated feel.
 - **High-Contrast Palette:** Refined colors with vibrant neon borders to make mission data pop.
 - **Mission Intel Tooltips:** Hover over any calendar day to instantly view specific projects and tasks.
-- **Creator Update:** System origin records updated to reflect Commander **Tim Givney**.
+- **Creator Update:** System origin records updated to reflect the **PartsBender** command crew.
 
 ## ✨ Features from v11.3.5:
 - **Grid-First Calendar Architecture:** Rebuilt the calendar tab using a strict grid layout for perfect alignment.
