@@ -97,12 +97,27 @@ class DatabaseManager:
             return cursor.fetchall()
 
     def add_entry(self, date, user, project, task, hours):
+        if not user or not user.strip():
+            raise ValueError("User name cannot be empty.")
+        if not project or not project.strip():
+            raise ValueError("Project name cannot be empty.")
+        try:
+            hours_val = float(hours)
+            if hours_val <= 0:
+                raise ValueError("Duration hours must be greater than zero.")
+        except (ValueError, TypeError):
+            raise ValueError("Duration hours must be a valid positive number.")
+        try:
+            datetime.strptime(date, "%Y-%m-%d")
+        except ValueError:
+            raise ValueError("Date must be in YYYY-MM-DD format.")
+
         with self._get_connection() as conn:
             cursor = conn.cursor()
             cursor.execute('''
                 INSERT INTO task_logs (log_date, user_name, project_name, task_description, duration_hours)
                 VALUES (?, ?, ?, ?, ?)
-            ''', (date, user, project, task, hours))
+            ''', (date, user.strip(), project.strip(), task, hours_val))
             conn.commit()
 
     def delete_entry(self, entry_id):
@@ -170,15 +185,15 @@ class DatabaseManager:
             return [row[0] for row in cursor.fetchall()]
 
     def get_daily_totals_for_user(self, user_name, year, month):
-        month_pattern = f"{year}-{month:02d}-%"
+        target_month = f"{year:04d}-{month:02d}"
         with self._get_connection() as conn:
             cursor = conn.cursor()
             cursor.execute('''
                 SELECT log_date, SUM(duration_hours) as daily_total
                 FROM task_logs
-                WHERE user_name = ? AND log_date LIKE ?
+                WHERE user_name = ? AND strftime('%Y-%m', log_date) = ?
                 GROUP BY log_date
-            ''', (user_name, month_pattern))
+            ''', (user_name, target_month))
             return {row[0]: row[1] for row in cursor.fetchall()}
 
     def get_daily_logs_for_user(self, user_name, date_str):

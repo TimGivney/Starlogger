@@ -495,22 +495,65 @@ class TaskTrackerApp:
 
         users = self.db.get_users()
         presets = self.db.get_preset_tasks()
+
         tk.Label(dialog, text="CREW MEMBER:", bg=PB_DEEP_BLUE, fg=PB_NEON_CYAN, font=("Helvetica", 12, "bold")).pack(pady=8)
-        user_var = tk.StringVar(); user_combo = ttk.Combobox(dialog, textvariable=user_var, values=users, font=("Helvetica", 14), state="readonly"); user_combo.pack(pady=5)
+        user_var = tk.StringVar()
+        user_combo = ttk.Combobox(dialog, textvariable=user_var, values=users, font=("Helvetica", 14), state="readonly")
+        user_combo.pack(pady=5)
+
         tk.Label(dialog, text="PROJECT:", bg=PB_DEEP_BLUE, fg=PB_NEON_CYAN, font=("Helvetica", 12, "bold")).pack(pady=8)
-        project_var = tk.StringVar(); project_combo = ttk.Combobox(dialog, textvariable=project_var, values=presets, font=("Helvetica", 14)); project_combo.pack(pady=5)
+        project_var = tk.StringVar()
+        project_combo = ttk.Combobox(dialog, textvariable=project_var, values=presets, font=("Helvetica", 14))
+        project_combo.pack(pady=5)
+
         tk.Label(dialog, text="TASK DESCRIPTION:", bg=PB_DEEP_BLUE, fg=PB_NEON_CYAN, font=("Helvetica", 12, "bold")).pack(pady=8)
-        task_entry = tk.Entry(dialog, font=("Helvetica", 14), width=35); task_entry.pack(pady=5)
+        task_entry = tk.Entry(dialog, font=("Helvetica", 14), width=35)
+        task_entry.pack(pady=5)
+
         tk.Label(dialog, text="HOURS:", bg=PB_DEEP_BLUE, fg=PB_NEON_CYAN, font=("Helvetica", 12, "bold")).pack(pady=8)
-        hours_entry = tk.Entry(dialog, font=("Helvetica", 14), width=35); hours_entry.pack(pady=5)
+        hours_entry = tk.Entry(dialog, font=("Helvetica", 14), width=35)
+        hours_entry.pack(pady=5)
+
         tk.Label(dialog, text="DATE (YYYY-MM-DD):", bg=PB_DEEP_BLUE, fg=PB_NEON_CYAN, font=("Helvetica", 12, "bold")).pack(pady=8)
-        date_entry = tk.Entry(dialog, font=("Helvetica", 14), width=35); date_entry.insert(0, datetime.now().strftime("%Y-%m-%d")); date_entry.pack(pady=5)
+        date_entry = tk.Entry(dialog, font=("Helvetica", 14), width=35)
+        date_entry.insert(0, datetime.now().strftime("%Y-%m-%d"))
+        date_entry.pack(pady=5)
         
         def save():
+            user = user_var.get().strip()
+            project = project_var.get().strip()
+            task = task_entry.get().strip()
+            hours_str = hours_entry.get().strip()
+            date_str = date_entry.get().strip()
+
+            if not user:
+                messagebox.showerror("VALIDATION ERROR", "Please select a crew member.")
+                return
+            if not project:
+                messagebox.showerror("VALIDATION ERROR", "Please select or specify a project.")
+                return
             try:
-                self.db.add_entry(date_entry.get(), user_var.get(), project_var.get(), task_entry.get(), float(hours_entry.get()))
-                self.refresh_all(); dialog.destroy(); self.show_success_animation()
-            except Exception as e: messagebox.showerror("SYSTEM ERROR", f"INVALID DATA: {e}")
+                hours_val = float(hours_str)
+                if hours_val <= 0:
+                    messagebox.showerror("VALIDATION ERROR", "Hours must be greater than zero.")
+                    return
+            except ValueError:
+                messagebox.showerror("VALIDATION ERROR", "Hours must be a valid numeric value.")
+                return
+            try:
+                datetime.strptime(date_str, "%Y-%m-%d")
+            except ValueError:
+                messagebox.showerror("VALIDATION ERROR", "Date must be in YYYY-MM-DD format.")
+                return
+
+            try:
+                self.db.add_entry(date_str, user, project, task, hours_val)
+                self.refresh_all()
+                dialog.destroy()
+                self.show_success_animation()
+            except Exception as e:
+                messagebox.showerror("SYSTEM ERROR", f"INVALID DATA: {e}")
+
         tk.Button(dialog, text="COMMIT TO LOG", bg=PB_RICH_PURPLE, fg="white", font=("Helvetica", 14, "bold"), command=save).pack(pady=30)
 
     def show_success_animation(self):
