@@ -53,12 +53,15 @@ def main():
         root = tk.Tk()
         app = TaskTrackerApp(root, db_manager)
         
-        def on_closing():
+        def remove_lock():
             if os.path.exists(lock_file):
                 try:
                     os.remove(lock_file)
-                except:
+                except Exception:
                     pass
+
+        def on_closing():
+            remove_lock()
             root.destroy()
             
         root.protocol("WM_DELETE_WINDOW", on_closing)
@@ -68,7 +71,7 @@ def main():
         if os.path.exists(lock_file):
             try:
                 os.remove(lock_file)
-            except:
+            except Exception:
                 pass
         # Catch and display any startup errors to prevent "bricking"
         error_msg = f"CRITICAL BOOT ERROR:\n\n{str(e)}\n\nTraceback:\n"
